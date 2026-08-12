@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NestReach — Your Home. Our Network. Better Living.</title>
+<meta name="description" content="Tell NestReach what your home needs and get connected with the right local service professional — fast, free, no pressure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g:    #123f2b;
+  --g2:   #1e5b3d;
+  --g3:   #0d2e1f;
+  --p:    #f8f6f1;
+  --p2:   #eaf3ed;
+  --ink:  #132019;
+  --muted:#65716a;
+  --line: #deded8;
+  --w:    #fff;
+  --clay: #c4684a;
+  --serif:"DM Serif Display",Georgia,serif;
+  --sans: "DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--ink);font-family:var(--sans);line-height:1.55}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:20;height:68px;background:#f8f6f1ee;backdrop-filter:blur(16px);border-bottom:1px solid #123f2b12}
+.navin{max-width:1180px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:21px;color:var(--g);display:flex;gap:10px;align-items:center}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;font-size:16px}
+.navlinks{display:flex;gap:24px;font-size:14px;color:#48534d}
+.navlinks a:hover{color:var(--g)}
+.nav-cta{border:0;background:var(--g);color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;font-size:14px;transition:background .15s,transform .1s}
+.nav-cta:hover{background:var(--g2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{max-width:1280px;margin:auto;min-height:660px;display:grid;grid-template-columns:1fr 1fr;background:#fff}
+.copy{padding:80px 56px 70px 64px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:inline-flex;width:max-content;gap:8px;align-items:center;padding:7px 12px;border-radius:99px;background:var(--p2);color:var(--g);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4d8b67;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1,h2{font-family:var(--serif);line-height:1.06}
+h1{font-size:clamp(44px,5vw,70px);color:#103b29;margin:0 0 22px}
+h1 em{color:#285f45;font-style:italic}
+.copy > p{max-width:500px;color:var(--muted);font-size:17px;margin:0 0 28px}
+.hero-form{display:flex;max-width:480px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 20px #0000000c}
+.hero-form input{flex:1;border:0;outline:0;padding:15px 16px;min-width:0;font-size:15px}
+.hero-form button{border:0;background:var(--g);color:#fff;font-weight:700;padding:0 22px;font-size:14px;white-space:nowrap;transition:background .15s}
+.hero-form button:hover{background:var(--g2)}
+.hero-note{font-size:11px;color:#89918c;margin:10px 0 0}
+.heroimg{min-height:660px;background:linear-gradient(90deg,#fff 0%,#fffc 10%,transparent 36%),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1500&q=85') center/cover}
+
+/* ── TRUST STRIP ── */
+.strip{background:var(--g);color:#fff;padding:18px 24px}
+.stripin{max-width:1080px;margin:auto;display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.trust{font-size:13px;display:flex;align-items:center;gap:9px}
+.check{width:26px;height:26px;border:1px solid #ffffff4d;border-radius:50%;display:grid;place-items:center;font-size:13px}
+
+/* ── SECTIONS ── */
+.section{padding:80px 24px}
+.inner{max-width:1120px;margin:auto}
+.center{text-align:center}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5e806b;margin-bottom:10px}
+h2{font-size:clamp(32px,4vw,48px);margin:0 0 14px}
+.intro{max-width:580px;margin:0 auto 40px;color:var(--muted);font-size:16px}
+
+/* ── SERVICE CARDS ── */
+.services{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1.5px solid #e4e5df;border-radius:18px;background:#fff;padding:24px;transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px #123f2b1a;border-color:#b9cfbf}
+.card:hover::before{transform:scaleX(1)}
+.icon{width:46px;height:46px;border-radius:13px;background:var(--p2);display:grid;place-items:center;font-size:22px;margin-bottom:15px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
+.link{color:var(--g);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.link::after{content:'→';transition:transform .15s}
+.card:hover .link::after{transform:translateX(4px)}
+
+/* ── HOW IT WORKS ── */
+.how{background:var(--p)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{text-align:center}
+.num{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;box-shadow:0 4px 14px #123f2b30}
+.step h3{font-size:16px;margin:0 0 7px}
+.step p{font-size:14px;color:var(--muted)}
+
+/* ── SELECTOR BOX ── */
+.selector-section{background:#fff}
+.box{max-width:860px;margin:auto;background:var(--p);border:1.5px solid var(--line);border-radius:24px;padding:38px}
+.box h2{font-size:clamp(26px,3.5vw,38px)}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.option{border:1.5px solid #d9ddd9;background:#fff;border-radius:14px;padding:18px 14px;text-align:left;transition:all .18s;display:flex;flex-direction:column;gap:4px}
+.option:hover{border-color:var(--g);background:var(--p2);transform:translateY(-2px)}
+.option .icon{width:40px;height:40px;margin-bottom:6px}
+.option strong{display:block;font-size:14px;font-weight:600}
+.option span{font-size:12px;color:var(--muted)}
+
+/* ── LEAD FORM ── */
+.stepform{display:none}
+.stepform.active{display:block}
+.back-btn{border:0;background:none;color:var(--muted);font-size:13px;margin-bottom:20px;padding:0;display:flex;align-items:center;gap:5px;transition:color .12s}
+.back-btn:hover{color:var(--ink)}
+.fields{display:grid;gap:13px;max-width:480px;margin:24px auto 0}
+.fields label{font-size:12px;font-weight:700;display:block;margin-bottom:4px}
+.fields input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:0;font-size:15px;transition:border-color .15s}
+.fields input:focus{border-color:var(--g)}
+.fields input::placeholder{color:#aab5af}
+.field-err{font-size:11px;color:#c0392b;display:none;margin-top:3px}
+.primary{border:0;background:var(--g);color:#fff;font-weight:700;padding:14px 20px;border-radius:10px;width:100%;font-size:15px;margin-top:4px;transition:background .15s}
+.primary:hover{background:var(--g2)}
+.primary:disabled{opacity:.6;cursor:not-allowed}
+.consent{font-size:11px;color:#7b847f;line-height:1.6;margin-top:12px}
+.consent a{text-decoration:underline;color:var(--g)}
+.api-err{font-size:12px;color:#c0392b;display:none;margin-top:8px;text-align:center}
+
+/* ── FINAL CTA ── */
+.final{background:var(--g3);color:#fff;text-align:center;padding:80px 24px;position:relative;overflow:hidden}
+.final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 20% 50%,rgba(196,104,74,.15),transparent 60%),radial-gradient(ellipse 60% 80% at 80% 50%,rgba(42,99,71,.25),transparent 60%)}
+.final-inner{position:relative;max-width:600px;margin:auto}
+.final h2{color:#fff;margin-bottom:12px}
+.final p{max-width:520px;margin:0 auto 28px;color:#ffffffb3;font-size:16px}
+.final .primary{background:#fff;color:var(--g);width:auto;padding:14px 32px;font-size:15px;border-radius:32px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.final .primary:hover{background:var(--p);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{background:#0d2419;color:#fff;padding:44px 24px 24px}
+.foot{max-width:1120px;margin:auto}
+.ftop{display:flex;justify-content:space-between;gap:40px;padding-bottom:26px;border-bottom:1px solid #ffffff18;flex-wrap:wrap}
+.foot p{max-width:280px;color:#ffffff70;font-size:13px;margin-top:8px}
+.fcols{display:flex;gap:48px;flex-wrap:wrap}
+.fcol h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffffff40;margin:0 0 12px}
+.fcol a{display:block;font-size:13px;color:#ffffff65;margin-bottom:7px;transition:color .12s}
+.fcol a:hover{color:#fff}
+.fbottom{padding-top:18px;color:#ffffff50;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ── SUCCESS MODAL ── */
+.modal{position:fixed;inset:0;background:#081911b0;z-index:100;display:none;place-items:center;padding:20px;backdrop-filter:blur(6px)}
+.modal.show{display:grid}
+.modalbox{width:min(440px,100%);background:#fff;border-radius:22px;padding:40px;text-align:center}
+.success-ring{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--p2);display:grid;place-items:center;font-size:28px}
+.modalbox h2{font-size:26px;margin-bottom:10px}
+.modalbox p{color:var(--muted);font-size:15px;margin-bottom:6px}
+.modal-note{font-size:12px;color:#b0b8b3;margin-bottom:22px!important}
+.modal-close{border:0;background:var(--g);color:#fff;font-weight:700;padding:12px 28px;border-radius:10px;font-size:14px;transition:background .15s}
+.modal-close:hover{background:var(--g2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .navlinks{display:none}
+  .hero{grid-template-columns:1fr}
+  .copy{padding:60px 28px}
+  .heroimg{min-height:380px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .options{grid-template-columns:repeat(2,1fr)}
+  .ftop{flex-direction:column}
+}
+@media(max-width:600px){
+  .hero{min-height:0}
+  .copy{padding:50px 20px}
+  .heroimg{min-height:260px}
+  .grid,.options,.steps{grid-template-columns:1fr}
+  .section{padding:60px 20px}
+  .box{padding:22px}
+  .hero-form{display:grid}
+  .hero-form input,.hero-form button{min-height:52px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="navin">
+    <a class="logo" href="#">
+      <span class="mark">⌂</span>
+      NestReach
+    </a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#how">How It Works</a>
+      <a href="#selector">Get Started</a>
+    </div>
+    <button class="nav-cta" onclick="goSelector()">Get My Free Estimate</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="copy">
+    <div class="eyebrow"><span class="dot"></span>Free Home Services Network</div>
+    <h1>Your home.<br>Our network.<br><em>Better living.</em></h1>
+    <p>Tell us what your home needs. We connect you with the right local service professional — simply, quickly, and without the runaround.</p>
+    <form class="hero-form" onsubmit="heroStart(event)">
+      <input id="heroPhone" type="tel" placeholder="Enter your phone number" aria-label="Phone number">
+      <button type="submit">Get Started</button>
+    </form>
+    <p class="hero-note">Free to homeowners. No obligation. Message &amp; data rates may apply.</p>
+  </div>
+  <div class="heroimg" aria-hidden="true"></div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="strip">
+  <div class="stripin">
+    <div class="trust"><span class="check">✓</span>Free to homeowners</div>
+    <div class="trust"><span class="check">✓</span>Trusted local professionals</div>
+    <div class="trust"><span class="check">✓</span>Fast response</div>
+    <div class="trust"><span class="check">✓</span>No obligation, ever</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="inner center">
+    <div class="kicker">What can we help with?</div>
+    <h2>Every home need. One trusted network.</h2>
+    <p class="intro">Choose what you're looking for and we'll guide you to the right local specialist.</p>
+    <div class="grid">
+      <div class="card" onclick="choose('solar')">
+        <div class="icon">☀️</div>
+        <h3>Solar</h3>
+        <p>Explore ways to lower your home's energy costs with solar.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('hvac')">
+        <div class="icon">❄️</div>
+        <h3>HVAC</h3>
+        <p>Heating and cooling help for comfort year-round.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('flooring')">
+        <div class="icon">🪵</div>
+        <h3>Flooring</h3>
+        <p>Upgrade your floors with the right local flooring specialist.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('realestate')">
+        <div class="icon">🏡</div>
+        <h3>Real Estate</h3>
+        <p>Buying or selling? Talk to a local real estate specialist today.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('cleaning')">
+        <div class="icon">🧹</div>
+        <h3>Cleaning</h3>
+        <p>Find help keeping your home clean and comfortable.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('pest')">
+        <div class="icon">🛡️</div>
+        <h3>Pest Control</h3>
+        <p>Protect your home and family from unwanted pests.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('improvement')">
+        <div class="icon">🔧</div>
+        <h3>Home Improvement</h3>
+        <p>Repairs, renovations, and upgrades done right.</p>
+        <span class="link">Get started</span>
+      </div>
+      <div class="card" onclick="choose('landscaping')">
+        <div class="icon">🌿</div>
+        <h3>Landscaping</h3>
+        <p>Beautiful yards and outdoor maintenance, stress-free.</p>
+        <span class="link">Get started</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how">
+  <div class="inner center">
+    <div class="kicker">Simple by design</div>
+    <h2>How NestReach works</h2>
+    <p class="intro">From your first message to the right local professional — in minutes.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Tell us what you need</h3>
+        <p>Choose a service and share your contact info. No long forms.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>We route your request</h3>
+        <p>Our system matches you with the right specialist for your need.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Get a fast response</h3>
+        <p>A specialist reaches out by text within minutes.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>You decide what's next</h3>
+        <p>Ask questions, compare options, and choose what's right for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTOR / LEAD FORM -->
+<section class="section selector-section" id="selector">
+  <div class="box">
+
+    <!-- Step 1: pick a service -->
+    <div class="stepform active" id="chooseStep">
+      <div class="center">
+        <div class="kicker">Let's get started</div>
+        <h2>What does your home need?</h2>
+        <p class="intro" style="margin-bottom:0">Choose one and we'll take it from there.</p>
+      </div>
+      <div class="options">
+        <button class="option" onclick="choose('solar')">
+          <div class="icon">☀️</div>
+          <strong>Solar</strong><span>Energy savings</span>
+        </button>
+        <button class="option" onclick="choose('hvac')">
+          <div class="icon">❄️</div>
+          <strong>HVAC</strong><span>Heating &amp; cooling</span>
+        </button>
+        <button class="option" onclick="choose('flooring')">
+          <div class="icon">🪵</div>
+          <strong>Flooring</strong><span>Upgrade your floors</span>
+        </button>
+        <button class="option" onclick="choose('realestate')">
+          <div class="icon">🏡</div>
+          <strong>Real Estate</strong><span>Buy or sell</span>
+        </button>
+        <button class="option" onclick="choose('cleaning')">
+          <div class="icon">🧹</div>
+          <strong>Cleaning</strong><span>Home cleaning</span>
+        </button>
+        <button class="option" onclick="choose('pest')">
+          <div class="icon">🛡️</div>
+          <strong>Pest Control</strong><span>Home protection</span>
+        </button>
+        <button class="option" onclick="choose('improvement')">
+          <div class="icon">🔧</div>
+          <strong>Home Improvement</strong><span>Repairs &amp; projects</span>
+        </button>
+        <button class="option" onclick="choose('landscaping')">
+          <div class="icon">🌿</div>
+          <strong>Landscaping</strong><span>Outdoor services</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: contact form -->
+    <div class="stepform" id="leadStep">
+      <button class="back-btn" onclick="back()">← Choose a different service</button>
+      <div class="center">
+        <div class="kicker" id="selectedLabel">Your request</div>
+        <h2>Let's connect you.</h2>
+        <p class="intro" style="margin-bottom:0">Give us your name and mobile number. A specialist will reach out about your request.</p>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="f-name">First name</label>
+          <input id="f-name" type="text" placeholder="Your first name" autocomplete="given-name">
+          <div class="field-err" id="err-name">Please enter your name.</div>
+        </div>
+        <div>
+          <label for="f-phone">Mobile phone</label>
+          <input id="f-phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel">
+          <div class="field-err" id="err-phone">Please enter a valid 10-digit phone number.</div>
+        </div>
+        <div>
+          <label for="f-zip">ZIP code</label>
+          <input id="f-zip" type="text" placeholder="90210" inputmode="numeric" maxlength="5">
+          <div class="field-err" id="err-zip">Please enter your 5-digit ZIP code.</div>
+        </div>
+        <button class="primary" id="submit-btn" onclick="submitLead()">Connect Me →</button>
+        <div class="api-err" id="api-err"></div>
+        <p class="consent">
+          By submitting, you agree to receive automated SMS messages from NestReach about your home service request. Message &amp; data rates may apply. Reply STOP to unsubscribe or HELP for help. See our
+          <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms</a>, and <a href="sms-optin.html">SMS Policy</a>.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="final-inner">
+    <div class="kicker" style="color:#b9d6c3">Ready when you are</div>
+    <h2>Tell us what your home needs.</h2>
+    <p>Choose a service and take the first step. There's no obligation, and it's always free.</p>
+    <button class="primary" onclick="goSelector()">Get Started — It's Free</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot">
+    <div class="ftop">
+      <div>
+        <div class="logo" style="color:#fff">⌂ NestReach</div>
+        <p>Connecting homeowners with the right local service professionals — free, fast, and pressure-free.</p>
+      </div>
+      <div class="fcols">
+        <div class="fcol">
+          <h4>Services</h4>
+          <a href="#services">Solar</a>
+          <a href="#services">HVAC</a>
+          <a href="#services">Flooring</a>
+          <a href="#services">Real Estate</a>
+          <a href="#services">Cleaning</a>
+          <a href="#services">Pest Control</a>
+          <a href="#services">Home Improvement</a>
+          <a href="#services">Landscaping</a>
+        </div>
+        <div class="fcol">
+          <h4>Company</h4>
+          <a href="#how">How It Works</a>
+          <a href="mailto:hello@nestsreach.com">Contact</a>
+        </div>
+        <div class="fcol">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="sms-optin.html">SMS Opt-In Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 NestReach. All rights reserved.</span>
+      <span>Powered by Fennec Solutions.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="modalbox" onclick="event.stopPropagation()">
+    <div class="success-ring">🎉</div>
+    <h2>You're all set.</h2>
+    <p>Your request has been received. A specialist will reach out by text within minutes.</p>
+    <p class="modal-note">Reply STOP at any time to unsubscribe.</p>
+    <button class="modal-close" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<script>
+// ── Config ──────────────────────────────────────────────────────────────
+// Business OS intake endpoint — update CORS in api.js to allow nestsreach.com
+const INTAKE_URL = 'https://api.fennecsolutions.co/api/leads/intake';
+
+// Map NestReach keys → Business OS module names.
+// Live modules: solar, hvac, flooring, realestate
+// Future modules (will receive human routing until domain built):
+//   cleaning, pest, improvement, landscaping
+const MODULE_MAP = {
+  solar:       'solar',
+  hvac:        'hvac',
+  flooring:    'flooring',
+  realestate:  'realestate',
+  cleaning:    'cleaning',
+  pest:        'pest',
+  improvement: 'improvement',
+  landscaping: 'landscaping',
+};
+
+const LABELS = {
+  solar:       'Solar Energy',
+  hvac:        'HVAC & Comfort',
+  flooring:    'Flooring',
+  realestate:  'Real Estate',
+  cleaning:    'Home Cleaning',
+  pest:        'Pest Control',
+  improvement: 'Home Improvement',
+  landscaping: 'Landscaping',
+};
+
+// ── State ────────────────────────────────────────────────────────────────
+let selected = null;
+
+// ── Navigation ───────────────────────────────────────────────────────────
+function goSelector() {
+  document.getElementById('selector').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ── Hero phone shortcut — prefill phone then show form ───────────────────
+function heroStart(e) {
+  e.preventDefault();
+  const p = document.getElementById('heroPhone').value.trim();
+  if (!p) { document.getElementById('heroPhone').focus(); return; }
+  if (!selected) selected = 'solar'; // default; user can back-select
+  document.getElementById('selectedLabel').textContent = LABELS[selected] || 'Your request';
+  showLeadStep();
+  document.getElementById('f-phone').value = p;
+  document.getElementById('f-name').focus();
+}
+
+// ── Service card / option click ──────────────────────────────────────────
+function choose(key) {
+  selected = key;
+  document.getElementById('selectedLabel').textContent = LABELS[key];
+  showLeadStep();
+  goSelector();
+  setTimeout(() => document.getElementById('f-name').focus(), 300);
+}
+
+function showLeadStep() {
+  document.getElementById('chooseStep').classList.remove('active');
+  document.getElementById('leadStep').classList.add('active');
+}
+
+function back() {
+  document.getElementById('leadStep').classList.remove('active');
+  document.getElementById('chooseStep').classList.add('active');
+  // Clear errors
+  ['name','phone','zip','api'].forEach(clearErr);
+}
+
+function clearErr(id) {
+  const el = document.getElementById('err-' + id) || document.getElementById('api-err');
+  if (el) el.style.display = 'none';
+}
+
+// ── Phone formatter ───────────────────────────────────────────────────────
+document.getElementById('f-phone').addEventListener('input', function () {
+  let v = this.value.replace(/\D/g, '').slice(0, 10);
+  if (v.length >= 6) v = '(' + v.slice(0,3) + ') ' + v.slice(3,6) + '-' + v.slice(6);
+  else if (v.length >= 3) v = '(' + v.slice(0,3) + ') ' + v.slice(3);
+  this.value = v;
+});
+
+// ── Form submission → Business OS ─────────────────────────────────────────
+async function submitLead() {
+  ['name','phone','zip'].forEach(clearErr);
+  document.getElementById('api-err').style.display = 'none';
+
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.replace(/\D/g,'');
+  const zip   = document.getElementById('f-zip').value.trim();
+
+  let ok = true;
+  if (!name)          { document.getElementById('err-name').style.display='block'; ok=false; }
+  if (phone.length < 10) { document.getElementById('err-phone').style.display='block'; ok=false; }
+  if (zip.length < 5) { document.getElementById('err-zip').style.display='block'; ok=false; }
+  if (!ok) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Connecting…';
+
+  try {
+    const payload = {
+      name,
+      phone,
+      module:      MODULE_MAP[selected] || selected,
+      source:      'nestsreach',
+      campaign:    selected,
+      landingPage: window.location.href,
+      smsConsent:  true,
+    };
+
+    const resp = await fetch(INTAKE_URL, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    });
+
+    const data = await resp.json().catch(() => ({}));
+
+    if (!resp.ok) {
+      throw new Error(data?.error || 'Something went wrong. Please try again.');
+    }
+
+    // Success
+    document.getElementById('f-name').value  = '';
+    document.getElementById('f-phone').value = '';
+    document.getElementById('f-zip').value   = '';
+    document.getElementById('heroPhone').value = '';
+    document.getElementById('modal').classList.add('show');
+    back();
+
+  } catch (err) {
+    const apiErr = document.getElementById('api-err');
+    apiErr.textContent = err.message;
+    apiErr.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Connect Me →';
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+</script>
+</body>
+</html>
